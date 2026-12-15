@@ -1,0 +1,19 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: cooperation
+  title: Cooperation (TAK-API)
+  description: Cooperation is a Spring Boot service providing an API for the Tjänsteadresseringskatalog (TAK), the service address directory for service platforms accessible via the TAK API.
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+  tags:
+    - spring-boot
+    - java
+  links:
+    - url: https://bitbucket.drift.inera.se/projects/NTJP/repos/cooperation/browse
+      title: Bitbucket repository
+spec:
+  type: service
+  lifecycle: production
+  owner: group:default/team-ntjp
+  system: system:default/ntjp

@@ -1,4 +1,4 @@
-FROM groovy:4.0-jdk21
+FROM groovy:4.0-jdk25
 
 USER root
 RUN apt-get update \
