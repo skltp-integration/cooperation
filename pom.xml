@@ -51,7 +51,7 @@
 	</distributionManagement>
 
 	<properties>
-		<java.version>21</java.version>
+		<java.version>25</java.version>
 
 		<jacoco.plugin.version>0.8.15</jacoco.plugin.version> <!-- From Jun 2026 -->
 		<openfeign-querydsl.version>7.6</openfeign-querydsl.version> <!-- From Aug 2026. Built against Hibernate 7.4.5, which Boot 4.1 manages. -->
@@ -147,11 +147,6 @@
 			<scope>runtime</scope>
 		</dependency>
 
-		<dependency>
-			<groupId>io.github.openfeign.querydsl</groupId>
-			<artifactId>querydsl-apt</artifactId>
-			<classifier>jakarta</classifier>
-		</dependency>
 		<!-- Source: https://mvnrepository.com/artifact/io.github.openfeign.querydsl/querydsl-jpa -->
 		<dependency>
 			<groupId>io.github.openfeign.querydsl</groupId>
@@ -241,7 +236,7 @@
 									<exclude>**/*.map</exclude>
 									<exclude>**/*.info</exclude>
 									<exclude>**/*.yml</exclude>
-									<!--									<exclude>**/src/main/resources/static/doc/**/*.*</exclude>-->
+									<!--<exclude>**/src/main/resources/static/doc/**/*.*</exclude>-->
 								</excludes>
 							</licenseSet>
 						</licenseSets>
@@ -261,6 +256,23 @@
 				<!-- VERSION handled by Spring Boot Dependencies BOM -->
 				<configuration>
 					<release>${java.version}</release>
+					<annotationProcessors>
+						<annotationProcessor>com.querydsl.apt.jpa.JPAAnnotationProcessor</annotationProcessor>
+					</annotationProcessors>
+					<!-- Isolated from the main/test compile classpath (per Querydsl's documented Maven setup),
+					     so querydsl-apt's own transitive deps (ecj, classgraph) never reach javac's classpath. -->
+					<annotationProcessorPathsUseDepMgmt>true</annotationProcessorPathsUseDepMgmt>
+					<annotationProcessorPaths>
+						<path>
+							<groupId>io.github.openfeign.querydsl</groupId>
+							<artifactId>querydsl-apt</artifactId>
+							<classifier>jakarta</classifier>
+						</path>
+						<path>
+							<groupId>jakarta.persistence</groupId>
+							<artifactId>jakarta.persistence-api</artifactId>
+						</path>
+					</annotationProcessorPaths>
 				</configuration>
 			</plugin>
 

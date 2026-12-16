@@ -1,0 +1,20 @@
+site_name: Cooperation (TAK-API)
+site_description: Developer documentation for the Cooperation (TAK-API) application.
+docs_dir: docs
+repo_url: https://bitbucket.drift.inera.se/projects/NTJP/repos/cooperation
+edit_uri: ""
+plugins:
+  - techdocs-core
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+    absolute_links: warn
+  links:
+    not_found: warn
+    anchors: warn
+    unrecognized_links: warn
+nav:
+  - Overview: index.md
+  - Getting started: getting-started.md
+  - Changelog: changelog.md
